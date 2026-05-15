@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[S.I.] PROTOCOLO DE RESCATE: KERNEL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- DASHBOARD PRINCIPAL -->
+    <div id="dashboard" class="view active">
+        <header class="main-header">
+            <div class="header-bg"></div>
+            <h1>[S.I.] PROTOCOLO DE RESCATE: KERNEL</h1>
+            <h2>Módulo de Sistemas Informáticos - Representación de la Información</h2>
+        </header>
+
+        <div class="container">
+            <div class="top-grid">
+                <div class="panel status-panel">
+                    <h3>ESTADO DEL SISTEMA: <span class="text-critical">CRÍTICO</span></h3>
+                    <div class="status-graphic">
+                        <div class="terminal-box">
+                            <span class="prompt">_></span>
+                        </div>
+                        <div class="lock-icon">🔒</div>
+                    </div>
+                </div>
+
+                <div class="panel info-panel">
+                    <h3>¡ATENCIÓN TÉCNICO!</h3>
+                    <p>El servidor central ha sido comprometido. Los protocolos de seguridad han cifrado las puertas de acceso en diferentes bases numéricas.</p>
+                    <p>Si no restauras los valores en binario, hexadecimal y octal, el sistema entrará en un bucle de reinicio infinito.</p>
+                    <button id="btn-accept" class="btn-outline">¿ACEPTAS EL RETO?</button>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <!-- Nivel 1 -->
+                <div class="card" id="card-1">
+                    <div class="card-icon binary-code">
+                        0111110<br>1101101<br><span class="highlight">0110111</span><br>1011010
+                    </div>
+                    <h4>Nivel 1: Capa Física - Reto Binario</h4>
+                    <p>Conversión Decimal-Binario</p>
+                    <button class="btn-card" data-target="level-1-modal" disabled>INICIAR RETO</button>
+                </div>
+                
+                <!-- Nivel 2 -->
+                <div class="card" id="card-2">
+                    <div class="card-icon">
+                        <div class="mac-badge">MAC:AD:9C:55</div>
+                        🖥️
+                    </div>
+                    <h4>Nivel 2: Red - Reto Hex</h4>
+                    <p>Conversión Binario-Hexadecimal</p>
+                    <button class="btn-card" data-target="level-2-modal" disabled>INICIAR RETO</button>
+                </div>
+
+                <!-- Nivel 3 -->
+                <div class="card" id="card-3">
+                    <div class="card-icon">
+                        🐧 <span class="badge">755</span>
+                    </div>
+                    <h4>Nivel 3: Gestión - Reto Octal</h4>
+                    <p>Conversión Permisos-Octal</p>
+                    <button class="btn-card" data-target="level-3-modal" disabled>INICIAR RETO</button>
+                </div>
+
+                <!-- Nivel 4 -->
+                <div class="card" id="card-4">
+                    <div class="card-icon">
+                        <span class="prompt">_></span> 🔑
+                    </div>
+                    <h4>Nivel 4: Root - Acceso Final</h4>
+                    <p>El Código de la BIOS</p>
+                    <button class="btn-card" data-target="level-4-modal" disabled>RESTAURAR KERNEL</button>
+                </div>
+            </div>
+
+            <div class="help-bar" id="btn-recursos">
+                <span class="bulb">💡</span> 
+                <span class="help-title">TERMINAL DE AYUDA</span> 
+                <span class="help-desc">Consulta tablas de potencias de 2, equivalencias Hexadecimales, etc.</span>
+            </div>
+            <p class="help-note">Los retos pueden resolverse con papel y lápiz antes de introducir el código.</p>
+
+        </div>
+
+        <footer>
+            Administrador del Sistema: M. Francisca Roncero | Recurso Educativo Abierto (REA) - 2026 | Competencia Digital Docente (CDD): 5.1.B2
+        </footer>
+    </div>
+
+    <!-- MODALES DE LOS RETOS -->
+    <div id="level-1-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>[ CAPA FÍSICA ]</h3>
+            <p>El enrutador perimetral ha perdido su IP. Restáuralo convirtiendo el primer octeto decimal a binario puro (8 bits).</p>
+            <div class="challenge-box">Valor Decimal: <strong>192</strong></div>
+            <form class="challenge-form" id="form-l1">
+                <input type="text" placeholder="Ej: 10101010" required pattern="[01]{8}">
+                <button type="submit" class="btn-outline">VERIFICAR CÓDIGO</button>
+                <div class="feedback"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="level-2-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>[ CAPA DE RED ]</h3>
+            <p>La tarjeta de red necesita la validación de un fragmento de dirección MAC. Convierte este valor binario a Hexadecimal.</p>
+            <div class="challenge-box">Valor Binario: <strong>10101101</strong></div>
+            <form class="challenge-form" id="form-l2">
+                <input type="text" placeholder="Ej: F4" required maxlength="2">
+                <button type="submit" class="btn-outline">VERIFICAR CÓDIGO</button>
+                <div class="feedback"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="level-3-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>[ GESTIÓN DE SISTEMA ]</h3>
+            <p>El sistema de archivos ha bloqueado los permisos. Introduce la notación octal para los permisos: <code>rwx r-x r-x</code>.</p>
+            <div class="challenge-box">Permisos: <strong>Lectura/Escritura/Ejecución para Owner, Lectura/Ejecución para Group y Others</strong></div>
+            <form class="challenge-form" id="form-l3">
+                <input type="text" placeholder="Ej: 644" required maxlength="3" pattern="[0-7]{3}">
+                <button type="submit" class="btn-outline">VERIFICAR CÓDIGO</button>
+                <div class="feedback"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="level-4-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <h3>[ ACCESO ROOT ]</h3>
+            <p>El núcleo requiere el carácter de confirmación. Convierte el valor decimal a su correspondiente carácter ASCII.</p>
+            <div class="challenge-box">Código Decimal: <strong>83</strong></div>
+            <form class="challenge-form" id="form-l4">
+                <input type="text" placeholder="Carácter ASCII" required maxlength="1">
+                <button type="submit" class="btn-outline">RESTAURAR KERNEL</button>
+                <div class="feedback"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE RECURSOS DE APOYO -->
+    <div id="modal-recursos" class="modal">
+        <div class="modal-content large">
+            <button class="close-modal">&times;</button>
+            <h2 style="color: var(--cyan); text-align: center; font-family: 'Share Tech Mono', monospace;">TERMINAL DE APOYO</h2>
+            
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="tab-bin">Potencias de 2</button>
+                <button class="tab-btn" data-tab="tab-hex">Hex / Bin</button>
+                <button class="tab-btn" data-tab="tab-ascii">ASCII (Extracto)</button>
+            </div>
+
+            <div id="tab-bin" class="tab-content active">
+                <table class="data-table">
+                    <tr><th>Posición</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr>
+                    <tr><td>Potencia</td><td>2<sup>7</sup></td><td>2<sup>6</sup></td><td>2<sup>5</sup></td><td>2<sup>4</sup></td><td>2<sup>3</sup></td><td>2<sup>2</sup></td><td>2<sup>1</sup></td><td>2<sup>0</sup></td></tr>
+                    <tr><td>Decimal</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+                </table>
+            </div>
+
+            <div id="tab-hex" class="tab-content" style="display: none;">
+                <table class="data-table">
+                    <tr><th>Hexadecimal</th><th>Decimal</th><th>Binario (4 bits)</th></tr>
+                    <tr><td>A</td><td>10</td><td>1010</td></tr>
+                    <tr><td>B</td><td>11</td><td>1011</td></tr>
+                    <tr><td>C</td><td>12</td><td>1100</td></tr>
+                    <tr><td>D</td><td>13</td><td>1101</td></tr>
+                    <tr><td>E</td><td>14</td><td>1110</td></tr>
+                    <tr><td>F</td><td>15</td><td>1111</td></tr>
+                </table>
+            </div>
+
+            <div id="tab-ascii" class="tab-content" style="display: none;">
+                <table class="data-table">
+                    <tr><th>Decimal</th><th>Carácter</th><th>Decimal</th><th>Carácter</th></tr>
+                    <tr><td>65</td><td>A</td><td>82</td><td>R</td></tr>
+                    <tr><td>66</td><td>B</td><td>83</td><td>S</td></tr>
+                    <tr><td>67</td><td>C</td><td>84</td><td>T</td></tr>
+                    <tr><td>68</td><td>D</td><td>85</td><td>U</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>
